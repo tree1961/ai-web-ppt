@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="green">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="generator" content="AI 网页 PPT 生成器">
+<title>一切皆插件 - AI 网页 PPT</title>
+<style>
+/* ============================================================
+   ppt.css — 幻灯片 / 主题 / 演示 / 导出查看器样式
+   本文件被「在线编辑器」与「导出的独立 HTML」共同内联使用,
+   因此其中不允许出现依赖编辑器布局的规则。
+   主题通过 html[data-theme] 切换,配色全部走 CSS 变量。
+   ============================================================ */
+
+/* ---------- 主题配色(5 套) ---------- */
+:root,
+[data-theme="blue"] {
+  --p-bg: linear-gradient(135deg, #0a2540 0%, #123a6d 58%, #0e2a52 100%);
+  --p-bg2: rgba(255, 255, 255, 0.08);
+  --p-text: #f4f9ff;
+  --p-muted: #9fc0e6;
+  --p-accent: #38bdf8;
+  --p-accent2: #818cf8;
+  --p-border: rgba(255, 255, 255, 0.16);
+  --p-card: rgba(255, 255, 255, 0.07);
+  --p-shadow: 0 18px 50px rgba(2, 12, 34, 0.45);
+  --p-deco1: #38bdf8;
+  --p-deco2: #818cf8;
+}
+
+[data-theme="light"] {
+  --p-bg: linear-gradient(160deg, #ffffff 0%, #eef4fb 100%);
+  --p-bg2: rgba(15, 23, 42, 0.045);
+  --p-text: #0f1c33;
+  --p-muted: #5b6b85;
+  --p-accent: #1d4ed8;
+  --p-accent2: #0ea5e9;
+  --p-border: rgba(15, 23, 42, 0.12);
+  --p-card: rgba(255, 255, 255, 0.75);
+  --p-shadow: 0 18px 50px rgba(15, 23, 42, 0.16);
+  --p-deco1: #1d4ed8;
+  --p-deco2: #0ea5e9;
+}
+
+[data-theme="purple"] {
+  --p-bg: linear-gradient(140deg, #160b2e 0%, #2a1350 55%, #1b0f38 100%);
+  --p-bg2: rgba(255, 255, 255, 0.07);
+  --p-text: #f3edff;
+  --p-muted: #b9a7e8;
+  --p-accent: #a78bfa;
+  --p-accent2: #f472b6;
+  --p-border: rgba(255, 255, 255, 0.15);
+  --p-card: rgba(255, 255, 255, 0.07);
+  --p-shadow: 0 18px 50px rgba(10, 2, 30, 0.5);
+  --p-deco1: #a78bfa;
+  --p-deco2: #f472b6;
+}
+
+[data-theme="green"] {
+  --p-bg: linear-gradient(160deg, #f2fbf5 0%, #dcf5e6 100%);
+  --p-bg2: rgba(20, 83, 45, 0.05);
+  --p-text: #123d24;
+  --p-muted: #4d7a60;
+  --p-accent: #16a34a;
+  --p-accent2: #0d9488;
+  --p-border: rgba(20, 83, 45, 0.14);
+  --p-card: rgba(255, 255, 255, 0.8);
+  --p-shadow: 0 18px 50px rgba(20, 83, 45, 0.18);
+  --p-deco1: #16a34a;
+  --p-deco2: #0d9488;
+}
+
+[data-theme="orange"] {
+  --p-bg: linear-gradient(160deg, #fff8f0 0%, #ffe9d2 100%);
+  --p-bg2: rgba(124, 45, 18, 0.05);
+  --p-text: #4a1d08;
+  --p-muted: #93633f;
+  --p-accent: #ea580c;
+  --p-accent2: #f59e0b;
+  --p-border: rgba(124, 45, 18, 0.16);
+  --p-card: rgba(255, 255, 255, 0.82);
+  --p-shadow: 0 18px 50px rgba(124, 45, 18, 0.18);
+  --p-deco1: #ea580c;
+  --p-deco2: #f59e0b;
+}
+
+/* ---------- 幻灯片基础(设计尺寸 1280×720) ---------- */
+.ppt-slide {
+  width: 1280px;
+  height: 720px;
+  position: relative;
+  overflow: hidden;
+  flex: none;
+  background: var(--p-bg);
+  color: var(--p-text);
+  font-family: "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Source Han Sans SC", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  box-sizing: border-box;
+  padding: 60px 84px;
+  display: flex;
+  flex-direction: column;
+  font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+.ppt-slide *,
+.ppt-slide *::before,
+.ppt-slide *::after { box-sizing: border-box; }
+.ppt-slide h1, .ppt-slide h2, .ppt-slide p, .ppt-slide ul { margin: 0; padding: 0; }
+.ppt-slide ul { list-style: none; }
+
+/* 装饰元素 */
+.slide-deco { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.slide-deco .deco-ring {
+  position: absolute;
+  border-radius: 50%;
+  border: 2px solid var(--p-deco1);
+  opacity: 0.14;
+}
+.slide-deco .r1 { width: 480px; height: 480px; top: -160px; right: -120px; }
+.slide-deco .r2 { width: 320px; height: 320px; bottom: -120px; left: -80px; border-color: var(--p-deco2); opacity: 0.12; }
+.slide-deco .deco-dot {
+  position: absolute;
+  border-radius: 50%;
+  background: var(--p-deco2);
+  opacity: 0.16;
+}
+.slide-deco .d1 { width: 14px; height: 14px; top: 96px; left: 60px; }
+.slide-deco .d2 { width: 8px; height: 8px; bottom: 96px; right: 72px; background: var(--p-deco1); }
+
+/* 页码 */
+.slide-page {
+  position: absolute;
+  right: 40px;
+  bottom: 28px;
+  font-size: 17px;
+  letter-spacing: 0.06em;
+  color: var(--p-muted);
+  opacity: 0.85;
+}
+
+/* ---------- 布局:封面 ---------- */
+.layout-cover { align-items: center; justify-content: center; text-align: center; }
+.cover-wrap { position: relative; z-index: 1; max-width: 1080px; }
+.cover-kicker {
+  display: inline-block;
+  font-size: 20px;
+  letter-spacing: 0.34em;
+  color: var(--p-accent);
+  text-transform: uppercase;
+  margin-bottom: 26px;
+  padding: 8px 22px;
+  border: 1px solid var(--p-border);
+  border-radius: 999px;
+  background: var(--p-bg2);
+}
+.cover-title {
+  font-weight: 800;
+  line-height: 1.16;
+  letter-spacing: 0.02em;
+}
+.cover-title.t-xl { font-size: 92px; }
+.cover-title.t-lg { font-size: 80px; }
+.cover-title.t-md { font-size: 66px; }
+.cover-title.t-sm { font-size: 52px; }
+.cover-subtitle { margin-top: 22px; font-size: 30px; color: var(--p-muted); line-height: 1.5; }
+.cover-bullets { margin-top: 30px; }
+.cover-bullets .slide-bullets { justify-content: center; }
+.cover-footer {
+  position: absolute;
+  left: 84px; right: 84px; bottom: 30px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 17px; color: var(--p-muted);
+  border-top: 1px solid var(--p-border);
+  padding-top: 18px;
+}
+.cover-footer .slide-page { position: static; }
+
+/* ---------- 布局:章节分隔 ---------- */
+.layout-section { justify-content: center; }
+.section-wrap { position: relative; z-index: 1; max-width: 1000px; }
+.section-line {
+  width: 96px; height: 8px; border-radius: 4px;
+  background: linear-gradient(90deg, var(--p-accent), var(--p-accent2));
+  margin-bottom: 36px;
+}
+.section-title { font-weight: 800; line-height: 1.2; }
+.section-title.t-xl { font-size: 76px; }
+.section-title.t-lg { font-size: 66px; }
+.section-title.t-md { font-size: 56px; }
+.section-title.t-sm { font-size: 46px; }
+
+/* ---------- 布局:致谢 ---------- */
+.layout-thanks { align-items: center; justify-content: center; text-align: center; }
+.thanks-wrap { position: relative; z-index: 1; max-width: 980px; }
+.thanks-heart { font-size: 72px; color: var(--p-accent); margin-bottom: 18px; opacity: 0.9; }
+.thanks-title { font-weight: 800; line-height: 1.2; }
+.thanks-title.t-xl { font-size: 84px; }
+.thanks-title.t-lg { font-size: 72px; }
+.thanks-title.t-md { font-size: 60px; }
+.thanks-title.t-sm { font-size: 50px; }
+
+/* ---------- 布局:正文要点 ---------- */
+.layout-content { }
+.slide-header { position: relative; z-index: 1; margin-bottom: 30px; }
+.slide-header::after {
+  content: "";
+  display: block;
+  width: 64px; height: 6px; border-radius: 3px;
+  background: linear-gradient(90deg, var(--p-accent), var(--p-accent2));
+  margin-top: 18px;
+}
+.slide-title { font-weight: 800; line-height: 1.22; }
+.slide-title.t-xl { font-size: 54px; }
+.slide-title.t-lg { font-size: 48px; }
+.slide-title.t-md { font-size: 42px; }
+.slide-title.t-sm { font-size: 34px; }
+.slide-subtitle { margin-top: 14px; font-size: 24px; color: var(--p-muted); line-height: 1.45; }
+.slide-body { position: relative; z-index: 1; flex: 1; overflow: hidden; }
+
+.slide-bullets {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+.slide-bullets li {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  font-size: 30px;
+  line-height: 1.55;
+}
+.slide-bullets .bullet-marker {
+  flex: none;
+  width: 14px; height: 14px;
+  border-radius: 4px;
+  margin-top: 15px;
+  background: linear-gradient(135deg, var(--p-accent), var(--p-accent2));
+  box-shadow: 0 0 14px var(--p-accent);
+}
+.slide-bullets.bullets-dense li { font-size: 24px; gap: 14px; }
+.slide-bullets.bullets-dense .bullet-marker { width: 10px; height: 10px; margin-top: 12px; }
+.slide-bullets .bullet-text { flex: 1; min-width: 0; }
+
+/* 演讲备注 */
+.slide-note {
+  position: relative; z-index: 1;
+  margin-top: 18px;
+  padding: 12px 18px;
+  font-size: 18px;
+  line-height: 1.5;
+  color: var(--p-muted);
+  background: var(--p-bg2);
+  border: 1px dashed var(--p-border);
+  border-radius: 10px;
+  max-height: 90px;
+  overflow: hidden;
+}
+.slide-note .note-label {
+  display: inline-block;
+  font-size: 14px;
+  margin-right: 8px;
+  padding: 2px 8px;
+  border-radius: 6px;
+  background: var(--p-accent);
+  color: #fff;
+  vertical-align: 2px;
+}
+
+/* ---------- 缩放容器(预览 / 全屏共用) ---------- */
+.ppt-scaler { position: relative; width: 100%; height: 100%; }
+.ppt-frame { position: absolute; top: 0; left: 0; transform-origin: top left; border-radius: 14px; box-shadow: var(--p-shadow); overflow: hidden; }
+
+/* ---------- 缩略图 ---------- */
+.ppt-thumb {
+  width: 160px; height: 90px;
+  overflow: hidden;
+  border-radius: 8px;
+  border: 2px solid var(--p-border);
+  cursor: pointer;
+  background: #000;
+  flex: none;
+  transition: border-color 0.15s ease, transform 0.15s ease;
+}
+.ppt-thumb:hover { transform: translateY(-2px); border-color: var(--p-accent); }
+.ppt-thumb.active { border-color: var(--p-accent); box-shadow: 0 0 0 2px var(--p-accent); }
+.ppt-thumb-inner { width: 1280px; height: 720px; }
+
+/* ---------- 全屏演示遮罩 ---------- */
+.present-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  background: #05070c;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+.present-overlay .present-slide { position: absolute; transform-origin: top left; }
+.present-bottom {
+  position: absolute;
+  left: 0; right: 0; bottom: 0;
+  padding: 14px 26px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  color: rgba(255, 255, 255, 0.75);
+  font-size: 14px;
+  background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+  z-index: 3;
+}
+.present-counter { min-width: 76px; font-variant-numeric: tabular-nums; }
+.present-progress { flex: 1; height: 4px; border-radius: 2px; background: rgba(255, 255, 255, 0.18); overflow: hidden; }
+.present-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--p-accent), var(--p-accent2)); transition: width 0.25s ease; }
+.present-hint { opacity: 0.7; white-space: nowrap; }
+.present-nav-hint {
+  position: absolute; top: 0; bottom: 0; width: 22%;
+  z-index: 2; cursor: pointer; opacity: 0;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 44px; color: rgba(255, 255, 255, 0.5);
+  transition: opacity 0.2s ease;
+}
+.present-overlay:hover .present-nav-hint { opacity: 0.4; }
+.present-nav-hint.prev { left: 0; }
+.present-nav-hint.next { right: 0; }
+
+/* ---------- 导出独立 HTML 的查看器 ---------- */
+.export-body { margin: 0; background: #0b0e14; overflow: hidden; }
+.export-app { position: fixed; inset: 0; display: flex; flex-direction: column; background: #0b0e14; }
+.export-bar {
+  height: 52px; flex: none;
+  display: flex; align-items: center; gap: 14px;
+  padding: 0 16px;
+  background: rgba(20, 26, 38, 0.98);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: #e8edf6;
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  z-index: 10;
+}
+.export-title { font-weight: 700; font-size: 15px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.export-themes { display: flex; gap: 8px; margin-left: auto; }
+.theme-dot {
+  width: 20px; height: 20px;
+  border-radius: 50%;
+  border: 2px solid rgba(255, 255, 255, 0.35);
+  cursor: pointer;
+  padding: 0;
+  transition: transform 0.15s ease, border-color 0.15s ease;
+}
+.theme-dot:hover { transform: scale(1.15); }
+.theme-dot.active { border-color: #fff; transform: scale(1.18); box-shadow: 0 0 10px rgba(255, 255, 255, 0.5); }
+.export-controls { display: flex; align-items: center; gap: 12px; }
+.export-page { font-size: 13px; color: #9fb0c8; font-variant-numeric: tabular-nums; }
+.export-btn {
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e8edf6;
+  font-size: 13px;
+  padding: 6px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-family: inherit;
+}
+.export-btn:hover { background: rgba(255, 255, 255, 0.16); }
+.export-stage { flex: 1; position: relative; display: flex; align-items: center; justify-content: center; }
+.export-stage .ppt-frame { box-shadow: none; }
+.export-progress { position: absolute; top: 52px; left: 0; right: 0; height: 3px; background: transparent; z-index: 9; }
+.export-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--p-accent), var(--p-accent2)); transition: width 0.25s ease; }
+.export-hint {
+  position: absolute;
+  left: 50%; bottom: 10px;
+  transform: translateX(-50%);
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.4);
+  font-family: "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  white-space: nowrap;
+  z-index: 8;
+  pointer-events: none;
+}
+
+/* ---------- 响应式 ---------- */
+@media (max-width: 720px) {
+  .present-hint { display: none; }
+  .export-hint { display: none; }
+  .export-title { max-width: 38vw; }
+  .export-bar { gap: 8px; padding: 0 10px; }
+  .export-btn { padding: 5px 10px; font-size: 12px; }
+  .theme-dot { width: 17px; height: 17px; }
+}
+
+</style>
+</head>
+<body class="export-body">
+<div class="export-app">
+  <header class="export-bar">
+    <span class="export-title">一切皆插件</span>
+    <div class="export-themes" id="export-themes" role="group" aria-label="切换主题"></div>
+    <div class="export-controls">
+      <span class="export-page" id="export-page">1 / 16</span>
+      <button type="button" class="export-btn" id="export-fullscreen" title="全屏演示 (F)">⛶ 全屏</button>
+    </div>
+  </header>
+  <main class="export-stage" id="export-stage">
+    <div class="ppt-scaler" id="ppt-scaler"><div id="ppt-slide" class="ppt-frame"></div></div>
+  </main>
+  <div class="export-progress"><div class="export-progress-fill" id="export-progress-fill"></div></div>
+  <div class="export-hint">← → / 空格 / PgUp PgDn 翻页 · 数字键跳页 · F 全屏 · Esc 退出</div>
+</div>
+<script>window.__PPT_DATA__ = {"title":"一切皆插件","subtitle":"DeepSeek Harness（dsh）安装与使用实战指南","slides":[{"title":"一切皆插件","subtitle":"DeepSeek Harness（dsh）安装与使用实战指南","bullets":["2026 年 8 月｜基于官方开发者预览版"],"note":"大家好，欢迎来到《一切皆插件》分享。今天我们将探索 DeepSeek Harness 的安装与使用，以及如何通过插件化架构打造专属 Agent。"},{"title":"为什么需要 Harness？","subtitle":"Agent 框架的痛点","bullets":["传统 Agent 功能焊死，想改需动源码","主流 Agent 能力重叠：读文件、改代码、跑命令、维护计划","可扩展范围窄：仅能加 MCP 工具或 Skill，动不了 Loop","模型、UI、沙箱策略是黑盒，无法替换","多 Agent 协作受限于单一会话上下文","Harness 回答：每一层可插拔，从模型到 UI 全可替换"],"note":"传统 Coding Agent 把能力焊死，扩展受限。Harness 的思路是将 Agent 每一层拆成可插拔模块，解决痛点。"},{"title":"核心理念：一切皆插件","subtitle":"Everything is a Plugin","bullets":["所有能力全是挂在共享上下文上的插件，没有写死的助手","官方：插件提供模型、工具、技能、会话、沙箱、存储、循环、调度、UI","开发者可配置、选择、替换、扩展任意能力，无需改源码","内测几天社区已产出约 300 个插件"],"note":"“一切皆插件”不是口号，而是真的：工具、模型适配器、文件系统、Shell、甚至 Web 界面都是插件。"},{"title":"技术底座：Cordis 元框架","subtitle":"插件元框架","bullets":["Cordis 是主板插槽，具体能力全靠插件卡","只负责三件事：插件生命周期管理、依赖注入、事件总线","内核极轻，可逆副作用：插件卸载可回滚影响","配置文件 cordis.yml / cordis.patch.yml，四层合成"],"note":"Cordis 本身几乎什么都不干，只提供生命周期、依赖注入和事件总线，能力由插件实现。"},{"title":"插件全景图：九大能力模块","subtitle":"从模型到 UI 的全层级插件","bullets":["模型层：Model Adapters 对接 DeepSeek/OpenAI 等 API","工具层：Tools 提供文件读写、Shell、搜索、浏览器","技能层：Skills 可复用能力包，如“记思行问”","会话、沙箱、存储：管理对话、隔离执行、数据持久化","循环、调度：推理-行动循环与子 Agent 调度","界面层：UI 本体也是插件"],"note":"九大能力层级，从底层模型到顶层 UI，全部插件化。"},{"title":"Harness vs 主流 Agent","subtitle":"关键差异对比","bullets":["架构：Harness 一切皆插件；Codex/Claude 功能硬编码","可扩展范围：Harness 全层；其他仅工具/MCP/Skill","多 Agent：Harness 支持独立上下文的子 Agent；其他单循环模拟","自定义与开源：Harness 可替换任意模块，完全开源","一句话总结：Codex 是“成品马”，Harness 是“跑马场”"],"note":"Harness 不是又一个 Agent 框架，而是可组合的 Agent 运行时，你可以训练自己的马。"},{"title":"安装方式总览：四种路径","subtitle":"按技术水平选择","bullets":["一键打包版：适合小白/Windows，难度★，内置 Node.js，双击即用","npm 全局安装：适合有命令行基础，npm install -g @deepseek-ai/dsh","npx 临时运行：快速体验，npx --yes @deepseek-ai/dsh web","源码部署：适合开发者，克隆→pnpm install→build→run","推荐：99% 用户选一键版；Mac/Linux 选 npm 全局安装"],"note":"根据技术水平选择安装方式，大多数人推荐一键版。"},{"title":"一键版安装：三步上手","subtitle":"推荐方式","bullets":["下载：GitHub Releases 下载 zip（约 238 MB），可用 ghfast.top 加速","解压：右键全部解压，建议放 D:\\ 根目录","双击启动：运行 DeepSeekHarness.exe，弹出警告点更多信息→仍要运行","无需浏览器、无需命令行，独立窗口自动打开","国内下载慢？用 ghfast.top 或 shturl.cc/pG 加速代理"],"note":"一键版全程只用鼠标，下载、解压、双击即可。若遇 Windows 保护，点“更多信息”→“仍要运行”。"},{"title":"手动部署：Node.js + npm","subtitle":"进阶安装","bullets":["安装 Node.js LTS（v22.19+，推荐 v24），确保 Add to PATH","国内镜像：淘宝 npmmirror / 华为云 / 腾讯云","换 npm 源：npm config set registry https://registry.npmmirror.com","安装 dsh：npm install -g @deepseek-ai/dsh 或 npx 临时运行","启动：dsh web，访问 http://127.0.0.1:3080","注意：命令行黑窗口不能关，关了服务就停"],"note":"手动部署适合 Mac/Linux 用户和想了解原理的人，注意保持命令行窗口开启。"},{"title":"首次配置：三把钥匙","subtitle":"启动后必做配置","bullets":["选择数据存储位置（DSH_HOME）：默认或换盘，以后可改","配置 API 密钥：platform.deepseek.com 创建 Key，粘贴保存","支持第三方中转：添加自定义提供方（Base URL + Key + 模型名）","选择工作区：添加允许 AI 操作的文件夹，不选输入框是灰的","注意：工作区未选时输入框灰色属正常"],"note":"首次启动需完成数据位置、API 密钥、工作区三项配置，缺一不可。"},{"title":"上手使用：让 Agent 干活","subtitle":"选工作区→输入任务→批准操作","bullets":["确认工作区已选中（输入框变亮）","输入任务，如“帮我把 README 翻译成中文”","按回车发送，AI 读文件→改文件→执行命令","高风险操作弹窗请求批准，点允许/拒绝","停止：关窗口或菜单“文件→退出”","进阶：输入 @ 调用插件/技能，支持流式输出，子 Agent 独立处理子任务"],"note":"在主界面输入任务，Agent 就开始工作；高风险操作需要批准；支持流式输出和子 Agent。"},{"title":"插件安装与管理","subtitle":"配置、加载与覆盖","bullets":["配置文件加载：cordis.yml 中用 insert 声明插件路径和参数","命令行 --patch：启动时叠加补丁配置","社区插件包：npm 安装后在配置中引用","四层合成：bundle patch → profile → home → --patch，后者覆盖前者","按行覆盖，非深度合并；插件依赖声明控制加载顺序","重启 dsh web 后插件生效"],"note":"插件通过 cordis.yml 配置加载，四层合成顺序重要，重启后生效。"},{"title":"热门插件推荐：社区精选","subtitle":"内测涌现的实用插件","bullets":["dsh-pdf：PDF 解析与读取，让 Agent 直接读 PDF","dsh-annotation：批注/意见重写，无需复制整段回答","写作插件：增加 /headline 命令、标题工具、写作规则、面板","UI 定制插件：修改整个工作界面外观","MCP 接入插件：连接外部 MCP Server，适合企业集成","自定义 Agent 插件：替换提示词、限工具、接 Skills，打造专属 Agent"],"note":"社区已涌现许多实用插件，一个插件可以同时加命令、加工具、换提示词、接 MCP、改 UI、限权限。"},{"title":"自定义插件开发入门","subtitle":"你的第一个插件","bullets":["插件是导出 apply 函数的 TypeScript 模块","最小结构：definePlugin 定义 id、name、依赖、配置、apply(ctx)","ctx 提供服务注册、事件监听、配置读取能力","开发流程：从源码运行，在 scratch-plugin/src/ 建 .ts，cordis.yml insert 引用，重启测试","官方教程：仓库 docs/user/develop/basic/","关键概念：ctx 上下文，插件生命周期 register → init → start → teardown"],"note":"插件本质上是 TypeScript 模块，通过 definePlugin 定义，apply 函数中注册服务和事件。"},{"title":"实战案例：专属 Agent 插件","subtitle":"将“日常复利・记思行问”Skill 封装","bullets":["传统方式：每次手动粘贴框架提示词，低效、易遗漏","Harness 方式：做成插件，一次配置，永久可用","插件功能：增加 /reflection 命令，一键启动反思流程","注册“框架引导”工具，替换系统提示词为反思专家人设","接入历史记录作为长期存储，UI 增加“反思记录”面板","限制 Agent 只能使用文件读写和文本工具（安全）"],"note":"效果：打开 dsh→选工作区→输入 /reflection→Agent 自动按框架引导你完成反思记录。"},{"title":"常见问题与学习资源","subtitle":"一切皆插件，一切皆是可能","bullets":["FAQ：双击 exe 弹蓝警告→更多信息→仍要运行","FAQ：MISSING_CREDENTIAL→填 API 密钥；UNKNOWN_MODEL→选已配置模型","FAQ：输入框灰→选工作区；端口 3080 占用→关旧窗口","FAQ：SyntaxError→升级 Node v22.19+；下载慢→用加速代理","资源：官方项目 github.com/deepseek-ai/deepseek-harness；一键版下载见发布页","资源：官方文档 deepseek.com/harness；插件开发教程 docs/user/develop/basic/"],"note":"感谢观看！希望本指南帮助你顺利上手 DeepSeek Harness，一切皆插件，一切皆是可能。"}]};window.__THEME_SWATCHES__ = {"blue":["#38bdf8","#818cf8"],"light":["#1d4ed8","#0ea5e9"],"purple":["#a78bfa","#f472b6"],"green":["#16a34a","#0d9488"],"orange":["#ea580c","#f59e0b"]};</script>
+<script>
+/*!
+ * ppt-core.js — AI 网页 PPT 生成器核心逻辑(纯函数,浏览器 / Node 双端可用)
+ * 包含:主题元数据、幻灯片 HTML 渲染、布局推断、独立 HTML 导出构建器
+ * 浏览器中挂载为 window.PPT;Node 中通过 module.exports 导出
+ */
+(function (global) {
+  'use strict';
+
+  // ---------- 主题元数据(配色定义在 ppt.css 的 [data-theme] 中) ----------
+  const THEMES = [
+    { id: 'blue', name: '商务蓝' },
+    { id: 'light', name: '极简白' },
+    { id: 'purple', name: '暗夜紫' },
+    { id: 'green', name: '清新绿' },
+    { id: 'orange', name: '活力橙' }
+  ];
+  const DEFAULT_THEME = 'blue';
+  // 主题主色/辅色(用于导出文件里的主题色点预览)
+  const THEME_SWATCHES = {
+    blue: ['#38bdf8', '#818cf8'],
+    light: ['#1d4ed8', '#0ea5e9'],
+    purple: ['#a78bfa', '#f472b6'],
+    green: ['#16a34a', '#0d9488'],
+    orange: ['#ea580c', '#f59e0b']
+  };
+
+  // ---------- 工具 ----------
+  function escapeHtml(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function safeFilename(name) {
+    const s = String(name || 'AI生成PPT')
+      .replace(/[\\/:*?"<>|\r\n\t]+/g, ' ')
+      .replace(/\s+/g, ' ')
+      .trim()
+      .slice(0, 40);
+    return s || 'AI生成PPT';
+  }
+
+  function charLen(s) { return String(s || '').length; }
+
+  /**
+   * 内联安全化:把文本中的 <\/script、<\/style 转为 <\/script、<\/style,
+   * 使内联进 HTML 的 JS/CSS 源码不会提前终止外层标签。
+   * (JS 字符串中 \/ 与 / 等价,因此不影响代码语义)
+   */
+  function inlineSafe(text) {
+    return String(text).replace(/<\/(script|style)/gi, '<\\/$1');
+  }
+
+  // ---------- 布局推断 ----------
+  function inferLayout(slide, index, total) {
+    if (index === 0) return 'cover';
+    if (index === total - 1) {
+      const t = String(slide.title || '');
+      if (/(谢谢|感谢|致谢|结束|结语|总结|Q\s*&\s*A|THANKS|END)/i.test(t)) return 'thanks';
+    }
+    if ((!slide.bullets || slide.bullets.length === 0) && !slide.subtitle) return 'section';
+    return 'content';
+  }
+
+  // ---------- 幻灯片渲染 ----------
+  function sizeClass(text, maxChars) {
+    const n = charLen(text);
+    if (n <= maxChars * 0.55) return 't-xl';
+    if (n <= maxChars * 0.8) return 't-lg';
+    if (n <= maxChars) return 't-md';
+    return 't-sm';
+  }
+
+  function bulletsDenseClass(bullets) {
+    if (!bullets || bullets.length === 0) return '';
+    const longest = Math.max.apply(null, bullets.map(charLen));
+    if (bullets.length > 7 || longest > 34) return 'bullets-dense';
+    return '';
+  }
+
+  function renderBullets(bullets) {
+    if (!bullets || bullets.length === 0) return '';
+    return (
+      '<ul class="slide-bullets ' + bulletsDenseClass(bullets).trim() + '">' +
+      bullets
+        .map(function (b) {
+          return '<li><span class="bullet-marker"></span><span class="bullet-text">' + escapeHtml(b) + '</span></li>';
+        })
+        .join('') +
+      '</ul>'
+    );
+  }
+
+  /**
+   * 渲染单页幻灯片完整 HTML(设计尺寸 1280×720,由外层做缩放)
+   */
+  function renderSlideHTML(slide, index, total) {
+    const layout = inferLayout(slide, index, total);
+    const title = escapeHtml(slide.title || '');
+    const subtitle = slide.subtitle ? '<p class="slide-subtitle">' + escapeHtml(slide.subtitle) + '</p>' : '';
+    const note = slide.note
+      ? '<div class="slide-note"><span class="note-label">备注</span>' + escapeHtml(slide.note) + '</div>'
+      : '';
+    const page = '<span class="slide-page">' + (index + 1) + ' / ' + total + '</span>';
+    const deco = '<div class="slide-deco"><span class="deco-ring r1"></span><span class="deco-ring r2"></span><span class="deco-dot d1"></span><span class="deco-dot d2"></span></div>';
+
+    let body = '';
+    if (layout === 'cover') {
+      body =
+        '<div class="cover-wrap">' +
+        '<div class="cover-kicker">AI · 网页演示文稿</div>' +
+        '<h1 class="cover-title ' + sizeClass(slide.title, 18) + '">' + title + '</h1>' +
+        (subtitle || '') +
+        (renderBullets(slide.bullets) ? '<div class="cover-bullets">' + renderBullets(slide.bullets) + '</div>' : '') +
+        '</div>' +
+        '<div class="cover-footer"><span class="cover-meta">' + (slide.subtitle ? escapeHtml(slide.subtitle) : 'Generated by AI PPT 生成器') + '</span>' + page + '</div>';
+    } else if (layout === 'section') {
+      body =
+        '<div class="section-wrap">' +
+        '<div class="section-line"></div>' +
+        '<h2 class="section-title ' + sizeClass(slide.title, 14) + '">' + title + '</h2>' +
+        (subtitle || '') +
+        '</div>' + page;
+    } else if (layout === 'thanks') {
+      body =
+        '<div class="thanks-wrap">' +
+        '<div class="thanks-heart">✦</div>' +
+        '<h2 class="thanks-title ' + sizeClass(slide.title, 12) + '">' + title + '</h2>' +
+        (subtitle || '') +
+        (renderBullets(slide.bullets) ? '<div class="thanks-bullets">' + renderBullets(slide.bullets) + '</div>' : '') +
+        '</div>' + page;
+    } else {
+      body =
+        '<header class="slide-header">' +
+        '<h2 class="slide-title ' + sizeClass(slide.title, 16) + '">' + title + '</h2>' +
+        (subtitle || '') +
+        '</header>' +
+        '<div class="slide-body">' + renderBullets(slide.bullets) + '</div>' +
+        note +
+        page;
+    }
+
+    return (
+      '<article class="ppt-slide layout-' + layout + '" data-index="' + index + '" data-layout="' + layout + '">' +
+      deco +
+      body +
+      '</article>'
+    );
+  }
+
+  /** 缩略图(固定 160×90,内部缩放) */
+  function renderThumbnailHTML(slide, index, total) {
+    const inner = renderSlideHTML(slide, index, total);
+    return (
+      '<div class="ppt-thumb" data-index="' + index + '" role="button" tabindex="0" aria-label="第 ' + (index + 1) + ' 页">' +
+      '<div class="ppt-thumb-inner" style="transform: scale(0.125); transform-origin: top left;">' + inner + '</div>' +
+      '</div>'
+    );
+  }
+
+  // ---------- 导出:独立 HTML ----------
+  /**
+   * @param {object} opts
+   * @param {object} opts.ppt          {title, subtitle, slides:[...]}
+   * @param {string} opts.themeId      导出时默认主题
+   * @param {string} opts.cssText      内联 CSS(ppt.css)
+   * @param {string} opts.coreJsText   内联 ppt-core.js
+   * @param {string} opts.bootJsText   内联导出查看器 boot 脚本
+   * @param {string} [opts.pageTitle]  浏览器标签标题
+   */
+  function buildExportHtml(opts) {
+    const { ppt, themeId, cssText, coreJsText, bootJsText } = opts;
+    const theme = THEMES.some(function (t) { return t.id === themeId; }) ? themeId : DEFAULT_THEME;
+    const title = ppt.title || 'AI 生成 PPT';
+    const pageTitle = opts.pageTitle || title + ' - AI 网页 PPT';
+    const slidesJson = JSON.stringify(ppt);
+    const css = inlineSafe(cssText);
+    const coreJs = inlineSafe(coreJsText);
+    const bootJs = inlineSafe(bootJsText);
+    return (
+      '<!DOCTYPE html>\n' +
+      '<html lang="zh-CN" data-theme="' + theme + '">\n' +
+      '<head>\n' +
+      '<meta charset="utf-8">\n' +
+      '<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">\n' +
+      '<meta name="generator" content="AI 网页 PPT 生成器">\n' +
+      '<title>' + escapeHtml(pageTitle) + '</title>\n' +
+      '<style>\n' + css + '\n<\/style>\n' +
+      '</head>\n' +
+      '<body class="export-body">\n' +
+      '<div class="export-app">\n' +
+      '  <header class="export-bar">\n' +
+      '    <span class="export-title">' + escapeHtml(title) + '</span>\n' +
+      '    <div class="export-themes" id="export-themes" role="group" aria-label="切换主题"></div>\n' +
+      '    <div class="export-controls">\n' +
+      '      <span class="export-page" id="export-page">1 / ' + ppt.slides.length + '</span>\n' +
+      '      <button type="button" class="export-btn" id="export-fullscreen" title="全屏演示 (F)">⛶ 全屏</button>\n' +
+      '    </div>\n' +
+      '  </header>\n' +
+      '  <main class="export-stage" id="export-stage">\n' +
+      '    <div class="ppt-scaler" id="ppt-scaler"><div id="ppt-slide" class="ppt-frame"></div></div>\n' +
+      '  </main>\n' +
+      '  <div class="export-progress"><div class="export-progress-fill" id="export-progress-fill"></div></div>\n' +
+      '  <div class="export-hint">← → / 空格 / PgUp PgDn 翻页 · 数字键跳页 · F 全屏 · Esc 退出</div>\n' +
+      '</div>\n' +
+      '<script>window.__PPT_DATA__ = ' + slidesJson + ';window.__THEME_SWATCHES__ = ' + JSON.stringify(THEME_SWATCHES) + ';<\/script>\n' +
+      '<script>\n' + coreJs + '\n<\/script>\n' +
+      '<script>\n' + bootJs + '\n<\/script>\n' +
+      '</body>\n' +
+      '</html>\n'
+    );
+  }
+
+  const api = {
+    THEMES: THEMES,
+    THEME_SWATCHES: THEME_SWATCHES,
+    DEFAULT_THEME: DEFAULT_THEME,
+    escapeHtml: escapeHtml,
+    safeFilename: safeFilename,
+    inferLayout: inferLayout,
+    renderSlideHTML: renderSlideHTML,
+    renderThumbnailHTML: renderThumbnailHTML,
+    buildExportHtml: buildExportHtml
+  };
+
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    global.PPT = api;
+  }
+})(typeof window !== 'undefined' ? window : globalThis);
+
+</script>
+<script>
+/*!
+ * ppt-export-boot.js — 导出的独立 HTML 内的查看器脚本
+ * 依赖:window.__PPT_DATA__ 与 window.PPT(ppt-core.js)
+ */
+(function () {
+  'use strict';
+
+  var data = window.__PPT_DATA__;
+  if (!data || !data.slides || !data.slides.length) {
+    document.body.innerHTML = '<div style="color:#fff;padding:40px;font-family:sans-serif">导出的 PPT 数据为空。</div>';
+    return;
+  }
+
+  var ppt = data;
+  var slideEl = document.getElementById('ppt-slide');
+  var scaler = document.getElementById('ppt-scaler');
+  var stage = document.getElementById('export-stage');
+  var pageEl = document.getElementById('export-page');
+  var fillEl = document.getElementById('export-progress-fill');
+  var themesEl = document.getElementById('export-themes');
+  var fullscreenBtn = document.getElementById('export-fullscreen');
+  var current = 0;
+  var currentTheme = null;
+
+  function storedTheme() {
+    try { return localStorage.getItem('ppt-export-theme'); } catch (e) { return null; }
+  }
+  function saveTheme(id) {
+    try { localStorage.setItem('ppt-export-theme', id); } catch (e) { /* ignore */ }
+  }
+
+  function applyTheme(id) {
+    document.documentElement.setAttribute('data-theme', id);
+    currentTheme = id;
+    var dots = themesEl.querySelectorAll('.theme-dot');
+    for (var i = 0; i < dots.length; i++) {
+      dots[i].classList.toggle('active', dots[i].getAttribute('data-theme') === id);
+    }
+    updateSlide(); // 主题变化后重绘以更新 CSS 变量
+  }
+
+  function renderThemeDots() {
+    themesEl.innerHTML = '';
+    PPT.THEMES.forEach(function (t) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'theme-dot';
+      dot.setAttribute('data-theme', t.id);
+      dot.title = t.name;
+      dot.setAttribute('aria-label', '切换主题:' + t.name);
+      dot.style.background = 'linear-gradient(135deg, ' + accentOf(t.id) + ', ' + accent2Of(t.id) + ')';
+      dot.addEventListener('click', function () { applyTheme(t.id); saveTheme(t.id); });
+      themesEl.appendChild(dot);
+    });
+  }
+
+  function accentOf(themeId) {
+    return window.__THEME_SWATCHES__ && window.__THEME_SWATCHES__[themeId]
+      ? window.__THEME_SWATCHES__[themeId][0]
+      : '#38bdf8';
+  }
+  function accent2Of(themeId) {
+    return window.__THEME_SWATCHES__ && window.__THEME_SWATCHES__[themeId]
+      ? window.__THEME_SWATCHES__[themeId][1]
+      : '#818cf8';
+  }
+
+  function updateSlide() {
+    slideEl.innerHTML = PPT.renderSlideHTML(ppt.slides[current], current, ppt.slides.length);
+    pageEl.textContent = (current + 1) + ' / ' + ppt.slides.length;
+    fillEl.style.width = ((current + 1) / ppt.slides.length) * 100 + '%';
+  }
+
+  function fit() {
+    var w = stage.clientWidth;
+    var h = stage.clientHeight;
+    var s = Math.min(w / 1280, h / 720);
+    slideEl.style.transform = 'scale(' + s + ')';
+    slideEl.style.width = 1280 + 'px';
+    slideEl.style.height = 720 + 'px';
+    slideEl.style.left = ((w - 1280 * s) / 2) + 'px';
+    slideEl.style.top = ((h - 720 * s) / 2) + 'px';
+  }
+
+  function go(n) {
+    if (n < 0 || n >= ppt.slides.length) return;
+    current = n;
+    updateSlide();
+  }
+  function next() { if (current < ppt.slides.length - 1) { current++; updateSlide(); } }
+  function prev() { if (current > 0) { current--; updateSlide(); } }
+
+  function toggleFullscreen() {
+    if (document.fullscreenElement) {
+      document.exitFullscreen().catch(function () {});
+    } else {
+      document.documentElement.requestFullscreen().catch(function () {});
+    }
+  }
+
+  document.addEventListener('keydown', function (e) {
+    var k = e.key;
+    if (k === 'ArrowRight' || k === ' ' || k === 'PageDown' || k === 'Enter') { e.preventDefault(); next(); }
+    else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'Backspace') { e.preventDefault(); prev(); }
+    else if (k === 'Home') { go(0); }
+    else if (k === 'End') { go(ppt.slides.length - 1); }
+    else if (k === 'f' || k === 'F') { toggleFullscreen(); }
+    else if (/^[0-9]$/.test(k)) {
+      var idx = Number(k) - 1;
+      if (idx >= 0 && idx < ppt.slides.length) go(idx);
+    }
+  });
+
+  // 触摸滑动(带防御:某些环境 touches 为空)
+  var touchX = null;
+  document.addEventListener('touchstart', function (e) {
+    if (e.touches && e.touches[0]) touchX = e.touches[0].clientX;
+  }, { passive: true });
+  document.addEventListener('touchend', function (e) {
+    if (touchX === null) return;
+    var t = e.changedTouches && e.changedTouches[0];
+    if (!t) return;
+    var dx = t.clientX - touchX;
+    if (Math.abs(dx) > 48) { if (dx < 0) next(); else prev(); }
+    touchX = null;
+  }, { passive: true });
+
+  window.addEventListener('resize', fit);
+  if (window.ResizeObserver) new ResizeObserver(fit).observe(stage);
+  fullscreenBtn.addEventListener('click', toggleFullscreen);
+
+  // 初始化
+  renderThemeDots();
+  applyTheme(storedTheme() || document.documentElement.getAttribute('data-theme') || PPT.DEFAULT_THEME);
+  updateSlide();
+  fit();
+
+  // 暴露查看器 API(便于外部/自动化测试)
+  window.__PPT_VIEW__ = {
+    go: go,
+    next: next,
+    prev: prev,
+    applyTheme: applyTheme,
+    getPage: function () { return current + 1; },
+    getTotal: function () { return ppt.slides.length; }
+  };
+})();
+
+</script>
+</body>
+</html>
